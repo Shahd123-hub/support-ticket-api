@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Support Ticket API</title>
+</head>
+<body>
+    <h2>اختبار Support Ticket API</h2>
+    
+    <button onclick="getTickets()">عرض كل التذاكر (GET)</button>
+    <button onclick="createTicket()">إنشاء تذكرة جديدة (POST)</button>
+    
+    <pre id="result"></pre>
+
+    <script>
+        function showResult(data) {
+            document.getElementById('result').innerHTML = JSON.stringify(data, null, 2);
+        }
+
+        function getTickets() {
+            fetch('http://localhost:3000/api/tickets')
+                .then(res => res.json())
+                .then(data => showResult(data))
+                .catch(err => showResult({error: err.message}));
+        }
+
+        function createTicket() {
+            const ticket = {
+                customerName: "شهد أحمد",
+                customerEmail: "shahd@test.com",
+                subject: "مشكلة في التطبيق",
+                message: "لا أستطيع تسجيل الدخول من 3 أيام",
+                priority: "High"
+            };
+
+            fetch('http://localhost:3000/api/tickets', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(ticket)
+            })
+            .then(res => res.json())
+            .then(data => showResult(data))
+            .catch(err => showResult({error: err.message}));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Support Ticket API",
+    "description": "Postman Collection for testing Support Ticket API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Ticket (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"أحمد محمد\",\n  \"customerEmail\": \"ahmed@example.com\",\n  \"subject\": \"مشكلة في تسجيل الدخول\",\n  \"message\": \"لا أستطيع تسجيل الدخول إلى حسابي منذ 3 أيام، برجاء المساعدة\",\n  \"priority\": \"High\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tickets",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tickets"]
+        }
+      }
+    },
+    {
+      "name": "Get All Tickets (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/tickets",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tickets"]
+        }
+      }
+    },
+    {
+      "name": "Get Ticket by ID (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/tickets/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tickets", "1"]
+        }
+      }
+    },
+    {
+      "name": "Update Ticket Status (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tickets/1/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tickets", "1", "status"]
+        }
+      }
+    },
+    {
+      "name": "Delete Ticket (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/tickets/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tickets", "1"]
+        }
+      }
+    },
+    {
+      "name": "Create Ticket - Invalid (Test Validation)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"أح\",\n  \"customerEmail\": \"wrong-email\",\n  \"subject\": \"\",\n  \"message\": \"قصير\",\n  \"priority\": \"Invalid\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tickets",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "tickets"]
+        }
+      }
+    }
+  ]
+}
